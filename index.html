@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qué+da Cafetería | Ale León</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <nav class="barra_nav">
+            <div class="logo_txt">Qué<span>+</span>da</div>
+            <ul class="nav_links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#nosotros">Nosotros</a></li>
+                <li><a href="#menu">Menú</a></li>
+                <li><a href="#galeria">Galería</a></li>
+            </ul>
+            <div class="cart-icon" onclick="toggleCart()">🛒 <span id="cart-count">0</span></div>
+        </nav>
+    </header>
+
+    <section id="inicio" class="hero" style="background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('imagenes/hero_bg.jpg') no-repeat center center/cover;">
+        <div class="hero_content">
+            <img src="imagenes/logo_principal.jpg" alt="Logo Qué+da" class="main_logo">
+            <h1>Sabor que Inspira</h1>
+            <p>El corazón cafetalero de Filomeno Mata</p>
+            <a href="#menu" class="btn_gold">Ver Menú Completo</a>
+        </div>
+    </section>
+
+    <div id="cart-modal" class="cart-modal">
+        <div class="cart-content">
+            <span class="close-btn" onclick="toggleCart()">&times;</span>
+            <h2>Tu Pedido</h2>
+            <div id="cart-items"></div>
+            <div class="cart-summary">
+                <p>Subtotal: <span id="subtotal">$0</span></p>
+                <div class="shipping-options">
+                    <label><input type="radio" name="shipping" value="0" checked onclick="updateTotal()"> Recoger ($0)</label><br>
+                    <label><input type="radio" name="shipping" value="20" onclick="updateTotal()"> Domicilio ($20)</label>
+                </div>
+                <h3>Total: <span id="total">$0</span></h3>
+                <button class="btn-checkout" onclick="sendWhatsApp()">Confirmar Pedido</button>
+            </div>
+        </div>
+    </div>
+
+    <section id="nosotros" class="seccion_nosotros">
+        <div class="nosotros_img_box">
+            <img src="imagenes/atendiendo_barra.jpg" alt="Ale León en Qué+da">
+        </div>
+        <div class="nosotros_txt">
+            <span>Nuestra Historia: Café bajo la Luna</span>
+            <h2>¿Sabías que Mextitlán significa "Lugar cerca de la Luna"?</h2>
+            <p>En <strong>Qué+da</strong> honramos ese cielo y la memoria de nuestras laderas, que antiguamente estaban repletas de plantíos de café. Rescatamos el orgullo de nuestra gente campesina para que, en cada taza, vuelvas a sentir el aroma de esa tierra que siempre fue nuestra.</p>
+            <p>Somos el legado de los años 70 hecho realidad: un café con alma, servido con el corazón y con el orgullo de nuestra herencia totonaca.</p>
+            <p>Soy <strong>Alejandra León</strong> y te invito a redescubrir en cada taza el esfuerzo de nuestras manos campesinas y el aroma que siempre nos ha pertenecido.</p>
+            <p><em>Hecho a mano, servido con el corazón y el alma de nuestra tierra.</em></p>
+        </div>
+    </section>
+
+    <section id="menu" class="menu_section">
+        <h2 class="section_title">Nuestra Carta</h2>
+
+        <h3 class="cat_title">Cafetería & Tradición</h3>
+        <div class="menu_grid">
+            <div class="card">
+                <img src="imagenes/cafe_clasico.jpg">
+                <div class="card_info"><h3>Americano</h3><p class="price">$40</p><button onclick="addToCart('Americano', 40)">Agregar</button></div>
+            </div>
+            <div class="card">
+                <img src="imagenes/cafe_olla.jpg">
+                <div class="card_info"><h3>Café de Olla</h3><p class="price">$45</p><button onclick="addToCart('Café de Olla', 45)">Agregar</button></div>
+            </div>
+            <div class="card">
+                <img src="imagenes/menu_capuchino.jpg">
+                <div class="card_info"><h3>Capuchino</h3><p class="price">$55</p><button onclick="addToCart('Capuchino', 55)">Agregar</button></div>
+            </div>
+            <div class="card">
+                <img src="imagenes/frape_caramelo.jpg">
+                <div class="card_info"><h3>Frapé Caramelo</h3><p class="price">$75</p><button onclick="addToCart('Frapé Caramelo', 75)">Agregar</button></div>
+            </div>
+        </div>
+
+        <h3 class="cat_title">Snacks & Comida</h3>
+        <div class="menu_grid">
+            <div class="card">
+                <img src="imagenes/bagel_snack.jpg">
+                <div class="card_info"><h3>Bagel Snack</h3><p class="price">$85</p><button onclick="addToCart('Bagel Snack', 85)">Agregar</button></div>
+            </div>
+            <div class="card">
+                <img src="imagenes/pan_dulce.jpg">
+                <div class="card_info"><h3>Pan de la Casa</h3><p class="price">$45</p><button onclick="addToCart('Pan Dulce', 45)">Agregar</button></div>
+            </div>
+            <div class="card">
+                <img src="imagenes/menu_comida.jpg">
+                <div class="card_info"><h3>Menú del Día</h3><p class="price">$120</p><button onclick="addToCart('Menú Comida', 120)">Agregar</button></div>
+            </div>
+        </div>
+
+        <h3 class="cat_title">Para Llevar & Especialidad</h3>
+        <div class="menu_grid">
+            <div class="card">
+                <img src="imagenes/cafe_grano.jpg">
+                <div class="card_info"><h3>Café Grano (500g)</h3><p class="price">$180</p><button onclick="addToCart('Café Grano 500g', 180)">Agregar</button></div>
+            </div>
+            <div class="card">
+                <img src="imagenes/metodos_cafe.jpg">
+                <div class="card_info"><h3>Café de Especialidad</h3><p class="price">$65</p><button onclick="addToCart('Café Especialidad', 65)">Agregar</button></div>
+            </div>
+            <div class="card">
+                <img src="imagenes/menu_para_llevar.jpg">
+                <div class="card_info"><h3>Combo p/ Llevar</h3><p class="price">$60</p><button onclick="addToCart('Combo Llevar', 60)">Agregar</button></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="galeria" class="gallery_section">
+        <h2 class="section_title">Nuestros Momentos</h2>
+        <div class="gallery_grid">
+            <div class="gal_item"><img src="imagenes/galeria_barra.jpg"><p>Nuestra Barra</p></div>
+            <div class="gal_item"><img src="imagenes/galeria_evento.jpg"><p>Tus Eventos</p></div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Calle Ignacio Allende S/N, Centro, Filomeno Mata, Ver.</p>
+        <p>&copy; 2026 Qué+da - Tradición de Ale León</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
